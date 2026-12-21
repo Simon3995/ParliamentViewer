@@ -555,11 +555,11 @@
    "color": "#ca8c19ff",
    "image": ""
   },
-  "lk": {
-   "name": "LK",
-   "fullname": "Lid Keijzer",
+  "gk": {
+   "name": "GK",
+   "fullname": "Groep Keijzer",
    "fullname_rm": "",
-   "fullname_en": "Member Keijzer",
+   "fullname_en": "Keijzer Group",
    "color": "#378747ff",
    "image": "",
    "splitFrom": [
@@ -679,8 +679,8 @@
  },
  "parliaments": [
   {
-   "name": "Current Situation (11 June 2026)",
-   "date": "2026-06-11",
+   "name": "Current Situation (21 December 2026)",
+   "date": "2026-12-21",
    "source": "https://www.tweedekamer.nl/kamerleden_en_commissies/fracties",
    "fractions": [
     {
@@ -728,8 +728,8 @@
      "seats": 3
     },
     {
-     "id": "lk",
-     "seats": 1
+     "id": "gk",
+     "seats": 3
     },
     {
      "id": "ja21",
@@ -741,7 +741,7 @@
     },
     {
      "id": "gm",
-     "seats": 7
+     "seats": 5
     },
     {
      "id": "pvv",
