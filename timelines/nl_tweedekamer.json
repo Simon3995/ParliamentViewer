@@ -675,6 +675,27 @@
    "fullname_en": "Alliance to Democratize the Forces",
    "color": "#0c501bff",
    "image": ""
+  },
+  "vcvn": {
+   "name": "VCVN",
+   "fullname": "Vooruit Conservatief Vrij Nederland",
+   "fullname_rm": "",
+   "fullname_en": "Forward Conservative Free Netherlands",
+   "color": "#007674",
+   "image": "/logos/nl/vcvn.png",
+   "splitFrom": [
+    "gl"
+   ]
+  },
+  "dna": {
+   "name": "DNA",
+   "fullname": "De Nederlandse Alliantie",
+   "fullname_en": "The Dutch Alliance",
+   "color": "#20ade4",
+   "image": "/logos/nl/dna.png",
+   "splitFrom": [
+    "pb"
+   ]
   }
  },
  "parliaments": [

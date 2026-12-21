@@ -691,6 +691,10 @@
     "src": "/logos/nl/denk.png"
    },
    {
+    "id": "dna",
+    "src": "/logos/nl/dna.png"
+   },
+   {
     "id": "ds70",
     "src": "/logos/nl/ds70.png"
    },
@@ -797,6 +801,10 @@
    {
     "id": "u55",
     "src": "/logos/nl/u55.png"
+   },
+   {
+    "id": "vcvn",
+    "src": "/logos/nl/vcvn.png"
    },
    {
     "id": "vdb",
