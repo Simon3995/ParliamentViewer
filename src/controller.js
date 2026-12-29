@@ -12,6 +12,7 @@ const btnFirst = document.getElementById("btnFirst");
 const btnLast = document.getElementById("btnLast");
 
 let pointerMovement = 0;
+let touchPoint = null;
 
 // The globals, function and body-eventlistener below all solve a problem with the button animations.
 // When a button is pressed, it moves due to an animation.
@@ -124,34 +125,52 @@ c.addEventListener("pointerdown", (e) => {
 
 	if (!S.currentTimeline) return;
 
-	// for touch, update mouse coords before hit-test, then clear to avoid hovering
-	if (e.pointerType !== 'mouse') {
+	// Keep touch hit-testing separate from hover-capable pointer coordinates.
+	if (e.pointerType === 'touch') {
+		S.mouseX = Number.NaN;
+		S.mouseY = Number.NaN;
+		scheduleFrame();
+
 		const rect = c.getBoundingClientRect();
 		const mx = (e.clientX - rect.left) * RES_MULT;
 		const my = (e.clientY - rect.top) * RES_MULT;
 		const transform = ctx.getTransform();
 		const inverse = transform.inverse();
 		const mousePoint = new DOMPoint(mx, my);
-		const mouse = mousePoint.matrixTransform(inverse);
-		S.mouseX = mouse.x;
-		S.mouseY = mouse.y;
+		touchPoint = mousePoint.matrixTransform(inverse);
+	} else if (e.pointerType !== 'mouse') {
+		const rect = c.getBoundingClientRect();
+		const mx = (e.clientX - rect.left) * RES_MULT;
+		const my = (e.clientY - rect.top) * RES_MULT;
+		const transform = ctx.getTransform();
+		const inverse = transform.inverse();
+		const pointerPoint = new DOMPoint(mx, my).matrixTransform(inverse);
+		S.mouseX = pointerPoint.x;
+		S.mouseY = pointerPoint.y;
 	}
 });
 
+function clearTouchPoint() {
+	touchPoint = null;
+}
+
 c.addEventListener("pointerup", (e) => {
-	if (pointerMovement < 20) {
+	const isTouch = e.pointerType === 'touch';
+	const pointerPoint = isTouch ? touchPoint : { x: S.mouseX, y: S.mouseY };
+	if (isTouch) {
+		clearTouchPoint();
+	}
+
+	if (pointerMovement < 20 && pointerPoint) {
 		for (const fraction of S.currentParliament.fractions) {
 			for (const seat of fraction.seatCenters) {
-				const dist = Math.hypot(seat[0] - S.mouseX, seat[1] - S.mouseY);
+				const dist = Math.hypot(seat[0] - pointerPoint.x, seat[1] - pointerPoint.y);
 				if (dist <= S.currentParliament.getSeatHitboxRadius()) {
 					highlight(fraction.party.id);
-
-					// avoid hovering on touch screens
-					if (e.pointerType !== 'mouse') {
+					if (e.pointerType !== 'mouse' && !isTouch) {
 						S.mouseX = null;
 						S.mouseY = null;
 					}
-
 					return;
 				}
 			}
@@ -161,6 +180,8 @@ c.addEventListener("pointerup", (e) => {
 		highlight(null);
 	}
 });
+
+c.addEventListener("pointercancel", clearTouchPoint);
 
 // resize canvas to fill the screen
 window.addEventListener('load', (e) => {
